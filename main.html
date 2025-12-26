@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>霏霏等老公</title>
+<style>
+    #feifei {
+        position: absolute;
+        left: -150px;
+        bottom: 20px;
+        width: 120px;
+        transition: left 1s ease;
+    }
+
+    /* 小豬晃尾巴動畫 */
+    @keyframes wag {
+        0% { transform: rotate(0deg); }
+        50% { transform: rotate(6deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    #msg {
+        position: absolute;
+        bottom: 160px;
+        left: 50px;
+        font-size: 20px;
+        font-family: "微軟正黑體";
+        color: #ff55aa;
+        opacity: 0;
+        transition: opacity .5s;
+    }
+
+    #door {
+        position: absolute;
+        right: 20px;
+        bottom: 0;
+        width: 150px;
+    }
+</style>
+</head>
+<body>
+
+<button id="btn">老公回家了</button>
+
+<div id="msg"></div>
+
+<!-- 小豬霏霏 -->
+<img id="feifei" src="https://i.imgur.com/AU7cW5j.png">
+
+<!-- 門口（隨便放一張門的示意圖，也可自己換） -->
+<img id="door" src="https://i.imgur.com/6zL6ZQ4.png">
+
+<script>
+const btn = document.getElementById('btn');
+const feifei = document.getElementById('feifei');
+const msg = document.getElementById('msg');
+
+btn.addEventListener('click', () => {
+    // 小豬跑到門口
+    feifei.style.left = "75%";
+
+    // 小豬晃尾巴（旋轉動畫）
+    feifei.style.animation = "wag 0.4s infinite";
+
+    // 顯示訊息
+    msg.innerText = "霏霏在門口等老公回家～ (＝´ω`＝)♡";
+    msg.style.opacity = "1";
+});
+</script>
+
+</body>
+</html>
